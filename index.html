@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ass 9</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #dfe1e2;
+            color: #163136;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            background: linear-gradient(135deg, #d3d8d9 0%, #e7e9e9 100%);
+            border-bottom: 3px solid #1d90a7;
+            padding: 20px 40px;
+        }
+        .header h1 { font-size: 1.4rem; font-weight: 700; color: #1d90a7; }
+        .header p { font-size: 0.85rem; color: #466b72; }
+        .main-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        .todo-app { width: 100%; max-width: 550px; }
+        .app-title { text-align: center; margin-bottom: 30px; }
+        .app-title h2 { font-size: 2rem; color: #103a43; margin-bottom: 5px; }
+        .app-title p { color: #466b72; font-size: 0.9rem; }
+        .input-area { display: flex; gap: 10px; margin-bottom: 20px; }
+        .input-area input {
+            flex: 1;
+            padding: 14px 18px;
+            background: #f8f8f8;
+            border: 2px solid #2b9ab0;
+            border-radius: 12px;
+            color: #163136;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+        }
+        .add-btn {
+            padding: 14px 24px;
+            background: #1d90a7;
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+        }
+        .task-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            background: #f0f0f0;
+            border-radius: 12px;
+            border: 2px solid rgba(43, 154, 176, 0.35);
+        }
+        .task-item.completed { opacity: 0.7; }
+        .task-item.completed .task-text { text-decoration: line-through; color: #628f98; }
+        .task-checkbox {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .task-text { flex: 1; font-size: 0.95rem; color: #163136; word-break: break-word; }
+        .delete-btn {
+            padding: 6px 12px;
+            background: rgba(198, 40, 40, 0.1);
+            border: 1px solid rgba(198, 40, 40, 0.3);
+            border-radius: 6px;
+            color: #b71c1c;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+        }
+        .task-counter { text-align: center; padding: 15px; color: #466b72; font-size: 0.85rem; margin-top: 10px; }
+        .task-counter span { color: #1d90a7; font-weight: 700; }
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #466b72;
+            background: #f0f0f0;
+            border: 2px dashed rgba(43, 154, 176, 0.4);
+            border-radius: 12px;
+        }
+        .empty-state .icon { font-size: 3rem; margin-bottom: 10px; color: #1d90a7; }
+        .empty-state p { font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>Task 01 - To-Do List App</h1>
+    <p>Week 09 &mdash; DOM Manipulation &amp; Events</p>
+</div>
+<div class="main-content">
+    <div class="todo-app">
+        <div class="app-title">
+            <h2>My To-Do List</h2>
+            <p>Stay organized and productive</p>
+        </div>
+        <div class="input-area">
+            <input type="text" id="taskInput" autocomplete="off">
+            <button type="button" class="add-btn" id="addBtn">Add</button>
+        </div>
+        <ul class="task-list" id="taskList"></ul>
+        <div class="empty-state" id="emptyState">
+            <div class="icon">&#9745;</div>
+            <p>No tasks yet. Add one above!</p>
+        </div>
+        <div class="task-counter">
+            <span id="activeCount">0</span> tasks remaining
+        </div>
+    </div>
+</div>
+<script src="todo.js"></script>
+</body>
+</html>
